@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Partition Allocation Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Memory Partition Allocation Simulator</h1>
+            <p class="subtitle">Visualize memory allocation algorithms</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <label for="memorySize">Total Memory Size (MB):</label>
+                <input type="number" id="memorySize" value="100" min="10" max="500">
+                <button id="initMemory" class="btn btn-primary">Initialize Memory</button>
+            </div>
+
+            <div class="control-group">
+                <label for="processSize">Process Size (MB):</label>
+                <input type="number" id="processSize" value="20" min="1" max="100">
+                <label for="processName">Process Name:</label>
+                <input type="text" id="processName" placeholder="P1" maxlength="10">
+            </div>
+
+            <div class="control-group">
+                <label for="algorithm">Allocation Algorithm:</label>
+                <select id="algorithm">
+                    <option value="firstFit">First Fit</option>
+                    <option value="bestFit">Best Fit</option>
+                    <option value="worstFit">Worst Fit</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="allocateBtn" class="btn btn-success">Allocate Process</button>
+                <button id="deallocateBtn" class="btn btn-danger">Deallocate Process</button>
+                <button id="clearBtn" class="btn btn-warning">Clear All</button>
+            </div>
+        </div>
+
+        <div class="memory-visualization">
+            <h2>Memory Layout</h2>
+            <div id="memoryBlocks" class="memory-blocks"></div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-box">
+                <h3>Statistics</h3>
+                <div id="stats" class="stats"></div>
+            </div>
+            <div class="info-box">
+                <h3>Process List</h3>
+                <div id="processList" class="process-list"></div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color free"></div>
+                <span>Free Memory</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color allocated"></div>
+                <span>Allocated Memory</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color fragment"></div>
+                <span>Internal Fragmentation</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
